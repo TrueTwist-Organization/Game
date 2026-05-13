@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DesignAI – AI-Powered Interior Designer</title>
+  <meta name="description" content="Transform any room in seconds using AI. Upload a photo, choose your style, and watch DesignAI reimagine your space." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="interior.css" />
+</head>
+<body>
+
+  <!-- ===== NAV ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-logo">
+      <span class="logo-icon">✦</span>
+      <span class="logo-text">Design<em>AI</em></span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#features">Features</a></li>
+      <li><a href="#styles">Styles</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+    </ul>
+    <div class="nav-cta">
+      <button class="btn btn-ghost" onclick="scrollToDesigner()">Sign In</button>
+      <button class="btn btn-primary" onclick="scrollToDesigner()">Try Free ✦</button>
+    </div>
+    <button class="nav-hamburger" id="hamburger">☰</button>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="hero">
+    <div class="hero-bg-orbs">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">✦ Powered by Stable Diffusion + ControlNet</div>
+      <h1 class="hero-title">
+        Redesign Any Room<br />
+        <span class="gradient-text">With AI Magic</span>
+      </h1>
+      <p class="hero-subtitle">Upload a photo. Pick a style. Get a stunning photorealistic redesign in under 30 seconds. No design skills needed.</p>
+      <div class="hero-btns">
+        <button class="btn btn-primary btn-lg" onclick="scrollToDesigner()">
+          Start Designing Free
+          <span class="btn-arrow">→</span>
+        </button>
+        <button class="btn btn-outline btn-lg" onclick="openGallery()">
+          See Examples ▶
+        </button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><strong>2M+</strong><span>Rooms Designed</span></div>
+        <div class="stat-div"></div>
+        <div class="stat"><strong>150+</strong><span>Design Styles</span></div>
+        <div class="stat-div"></div>
+        <div class="stat"><strong>4.9★</strong><span>User Rating</span></div>
+      </div>
+    </div>
+
+    <!-- Before/After Hero Showcase -->
+    <div class="hero-showcase">
+      <div class="showcase-card" id="showcaseCard">
+        <div class="showcase-label left-label">BEFORE</div>
+        <div class="showcase-label right-label">AFTER</div>
+        <div class="showcase-before" id="showcaseBefore">
+          <div class="room-before"></div>
+        </div>
+        <div class="showcase-after" id="showcaseAfter">
+          <div class="room-after"></div>
+        </div>
+        <div class="showcase-divider" id="showcaseDivider">
+          <div class="divider-handle">⟺</div>
+        </div>
+      </div>
+      <div class="showcase-styles-preview">
+        <span class="style-pill active" onclick="switchShowcase(this, 'modern')">Modern</span>
+        <span class="style-pill" onclick="switchShowcase(this, 'japandi')">Japandi</span>
+        <span class="style-pill" onclick="switchShowcase(this, 'industrial')">Industrial</span>
+        <span class="style-pill" onclick="switchShowcase(this, 'boho')">Bohemian</span>
+        <span class="style-pill" onclick="switchShowcase(this, 'luxury')">Luxury</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FEATURES ===== -->
+  <section class="features" id="features">
+    <div class="section-header">
+      <div class="section-tag">WHY DESIGNAI</div>
+      <h2>Everything You Need to<br /><span class="gradient-text">Transform Your Space</span></h2>
+    </div>
+    <div class="features-grid">
+      <div class="feat-card feat-large">
+        <div class="feat-icon">🖼️</div>
+        <h3>Upload & Redesign</h3>
+        <p>Drop any photo of your room and our AI instantly generates a photo-realistic redesign while preserving the room's architecture and layout.</p>
+        <div class="feat-tag">Core Feature</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🎨</div>
+        <h3>150+ Design Styles</h3>
+        <p>From Japandi to Cyberpunk, Coastal to Maximalist — the AI handles every aesthetic.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🔄</div>
+        <h3>Replace Any Item</h3>
+        <p>Mask a specific piece of furniture and the AI swaps it out while keeping everything else unchanged.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🏘️</div>
+        <h3>Virtual Staging</h3>
+        <p>Furnish empty rooms for real estate listings that sell 40% faster than unstaged photos.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🎭</div>
+        <h3>Sketch to Render</h3>
+        <p>Draw a rough sketch and get a fully rendered, photorealistic 3D-like concept in return.</p>
+      </div>
+      <div class="feat-card feat-accent">
+        <div class="feat-icon">✨</div>
+        <h3>Style Mixer</h3>
+        <p>Blend two styles together: "50% Japandi + 50% Art Deco." The AI understands nuance.</p>
+        <div class="feat-tag">New</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🛒</div>
+        <h3>Shop the Look</h3>
+        <p>Every generated design links to real furniture pieces that match — from IKEA to luxury brands.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MAIN DESIGNER TOOL ===== -->
+  <section class="designer-tool" id="designer">
+    <div class="section-header">
+      <div class="section-tag">THE TOOL</div>
+      <h2>Design Your Room<br /><span class="gradient-text">Right Here, Right Now</span></h2>
+      <p>No signup needed for your first 3 designs.</p>
+    </div>
+
+    <div class="tool-container">
+      <!-- LEFT: Upload + Settings -->
+      <div class="tool-left">
+
+        <!-- Step 1: Upload -->
+        <div class="tool-step">
+          <div class="step-num">01</div>
+          <div class="step-content">
+            <h3>Upload Your Room Photo</h3>
+            <div class="upload-zone" id="uploadZone" onclick="document.getElementById('fileInput').click()">
+              <input type="file" id="fileInput" accept="image/*" onchange="handleFileUpload(event)" style="display:none" />
+              <div class="upload-placeholder" id="uploadPlaceholder">
+                <div class="upload-icon">📸</div>
+                <p class="upload-title">Drop photo here or <span>browse</span></p>
+                <p class="upload-sub">JPG, PNG up to 10MB</p>
+              </div>
+              <img id="uploadedImage" class="uploaded-preview" style="display:none" />
+              <div class="upload-overlay" id="uploadOverlay" style="display:none">
+                <span>✓ Photo uploaded — Click to change</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2: Room Type -->
+        <div class="tool-step">
+          <div class="step-num">02</div>
+          <div class="step-content">
+            <h3>Select Room Type</h3>
+            <div class="room-type-grid" id="roomTypeGrid">
+              <button class="room-type-btn active" data-room="living">🛋️ Living Room</button>
+              <button class="room-type-btn" data-room="bedroom">🛏️ Bedroom</button>
+              <button class="room-type-btn" data-room="kitchen">🍳 Kitchen</button>
+              <button class="room-type-btn" data-room="bathroom">🚿 Bathroom</button>
+              <button class="room-type-btn" data-room="office">💼 Home Office</button>
+              <button class="room-type-btn" data-room="dining">🍽️ Dining Room</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3: Design Style -->
+        <div class="tool-step">
+          <div class="step-num">03</div>
+          <div class="step-content">
+            <h3>Choose Design Style</h3>
+            <div class="style-search">
+              <input type="text" id="styleSearch" placeholder="🔍 Search styles..." oninput="filterStyles(this.value)" />
+            </div>
+            <div class="styles-grid" id="stylesGrid">
+              <!-- Injected by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 4: Advanced Options -->
+        <div class="tool-step">
+          <div class="step-num">04</div>
+          <div class="step-content">
+            <h3>Customize</h3>
+            <div class="options-row">
+              <div class="option-block">
+                <label>Color Mood</label>
+                <select id="colorMood">
+                  <option value="auto">🎨 Auto Detect</option>
+                  <option value="warm">🌅 Warm Tones</option>
+                  <option value="cool">❄️ Cool Tones</option>
+                  <option value="neutral">⚪ Neutral</option>
+                  <option value="vibrant">🌈 Vibrant</option>
+                  <option value="dark">🌑 Moody Dark</option>
+                </select>
+              </div>
+              <div class="option-block">
+                <label>Style Strength</label>
+                <input type="range" id="styleStrength" min="1" max="10" value="7" oninput="document.getElementById('strengthVal').textContent = this.value" />
+                <div class="range-labels"><span>Subtle</span><span id="strengthVal">7</span><span>Bold</span></div>
+              </div>
+            </div>
+            <div class="prompt-box">
+              <label>Custom Prompt (optional)</label>
+              <textarea id="customPrompt" placeholder="E.g. Add plants, use dark wood shelves, warm ambient lighting..." rows="3"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Generate Button -->
+        <button class="btn-generate" id="generateBtn" onclick="generateDesign()">
+          <span class="gen-icon">✦</span>
+          <span id="genBtnText">Generate Design</span>
+        </button>
+
+      </div>
+
+      <!-- RIGHT: Output -->
+      <div class="tool-right">
+        <div class="output-panel" id="outputPanel">
+
+          <!-- Idle State -->
+          <div class="output-idle" id="outputIdle">
+            <div class="idle-graphic">
+              <div class="idle-room"></div>
+              <div class="idle-sparkle s1">✦</div>
+              <div class="idle-sparkle s2">✦</div>
+              <div class="idle-sparkle s3">✦</div>
+            </div>
+            <h3>Your Design Will Appear Here</h3>
+            <p>Upload a photo and choose a style to get started. Your first 3 designs are free — no credit card required.</p>
+            <div class="idle-steps">
+              <div class="idle-step"><span>1</span>Upload Photo</div>
+              <div class="idle-arrow">→</div>
+              <div class="idle-step"><span>2</span>Choose Style</div>
+              <div class="idle-arrow">→</div>
+              <div class="idle-step"><span>3</span>Generate!</div>
+            </div>
+          </div>
+
+          <!-- Loading State -->
+          <div class="output-loading" id="outputLoading" style="display:none">
+            <div class="loading-anim">
+              <div class="loading-ring"></div>
+              <div class="loading-icon">✦</div>
+            </div>
+            <h3 id="loadingMsg">Analyzing room layout...</h3>
+            <div class="progress-bar-wrap">
+              <div class="progress-bar-fill" id="progressBar"></div>
+            </div>
+            <p class="loading-tip" id="loadingTip">Tip: The Style Strength slider controls how bold the transformation will be.</p>
+          </div>
+
+          <!-- Result State -->
+          <div class="output-result" id="outputResult" style="display:none">
+            <div class="result-tabs">
+              <button class="res-tab active" onclick="switchResultTab(this, 'after')">AI Design</button>
+              <button class="res-tab" onclick="switchResultTab(this, 'compare')">Before / After</button>
+              <button class="res-tab" onclick="switchResultTab(this, 'palette')">Color Palette</button>
+            </div>
+
+            <!-- After Tab -->
+            <div class="result-view" id="viewAfter">
+              <div class="result-image-wrap">
+                <div class="result-image" id="resultImageAfter">
+                  <div class="result-img-placeholder">
+                    <span id="resultStyleEmoji">🏡</span>
+                    <p id="resultStyleLabel">Modern Luxe Living Room</p>
+                    <p class="result-sim-note">← Demo mode: Connect your AI API key for real generations →</p>
+                  </div>
+                </div>
+                <div class="result-actions">
+                  <button class="res-action-btn" onclick="downloadDesign()">⬇ Download HD</button>
+                  <button class="res-action-btn" onclick="shareDesign()">🔗 Share</button>
+                  <button class="res-action-btn" onclick="shopLook()">🛒 Shop the Look</button>
+                  <button class="res-action-btn res-regenerate" onclick="generateDesign()">↻ Regenerate</button>
+                </div>
+                <div class="result-variations">
+                  <p>More variations:</p>
+                  <div class="variations-strip" id="variationsStrip"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Compare Tab -->
+            <div class="result-view" id="viewCompare" style="display:none">
+              <div class="compare-panel">
+                <div class="compare-side">
+                  <div class="compare-label">BEFORE</div>
+                  <div class="compare-img before-img" id="compareImgBefore">
+                    <div class="compare-placeholder">📷 Your uploaded room</div>
+                  </div>
+                </div>
+                <div class="compare-side">
+                  <div class="compare-label">AFTER</div>
+                  <div class="compare-img after-img" id="compareImgAfter">
+                    <span id="compareStyleEmoji">🏡</span>
+                    <p>AI Redesign</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Palette Tab -->
+            <div class="result-view" id="viewPalette" style="display:none">
+              <div class="palette-panel">
+                <h4>Extracted Color Palette</h4>
+                <div class="palette-swatches" id="paletteSwatches"></div>
+                <h4>Suggested Paint Colors</h4>
+                <div class="paint-suggestions" id="paintSuggestions"></div>
+                <h4>Material Recommendations</h4>
+                <div class="materials-grid" id="materialsGrid"></div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== STYLES GALLERY ===== -->
+  <section class="styles-section" id="styles">
+    <div class="section-header">
+      <div class="section-tag">DESIGN STYLES</div>
+      <h2>150+ Styles at<br /><span class="gradient-text">Your Fingertips</span></h2>
+    </div>
+    <div class="styles-showcase" id="stylesShowcase">
+      <!-- Injected by JS -->
+    </div>
+  </section>
+
+  <!-- ===== GALLERY ===== -->
+  <section class="gallery-section" id="gallery">
+    <div class="section-header">
+      <div class="section-tag">INSPIRATION GALLERY</div>
+      <h2>Real Rooms,<br /><span class="gradient-text">Reinvented by AI</span></h2>
+    </div>
+    <div class="gallery-grid" id="galleryGrid">
+      <!-- Injected by JS -->
+    </div>
+    <div class="gallery-more"><button class="btn btn-outline btn-lg" onclick="loadMoreGallery()">Load More Designs ↓</button></div>
+  </section>
+
+  <!-- ===== PRICING ===== -->
+  <section class="pricing-section" id="pricing">
+    <div class="section-header">
+      <div class="section-tag">PRICING</div>
+      <h2>Simple, Transparent<br /><span class="gradient-text">Pricing</span></h2>
+    </div>
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <div class="plan-name">Free</div>
+        <div class="plan-price">$0<span>/mo</span></div>
+        <ul class="plan-features">
+          <li>✓ 3 designs/month</li>
+          <li>✓ 20 basic styles</li>
+          <li>✓ Standard resolution</li>
+          <li>✓ Watermarked output</li>
+          <li class="feat-no">✗ Commercial use</li>
+          <li class="feat-no">✗ Shop the Look</li>
+        </ul>
+        <button class="btn btn-outline" onclick="scrollToDesigner()">Get Started</button>
+      </div>
+      <div class="pricing-card pricing-popular">
+        <div class="popular-badge">Most Popular</div>
+        <div class="plan-name">Pro</div>
+        <div class="plan-price">$19<span>/mo</span></div>
+        <ul class="plan-features">
+          <li>✓ 100 designs/month</li>
+          <li>✓ All 150+ styles</li>
+          <li>✓ 4K HD resolution</li>
+          <li>✓ No watermark</li>
+          <li>✓ Commercial use</li>
+          <li>✓ Shop the Look</li>
+          <li>✓ Style mixer</li>
+        </ul>
+        <button class="btn btn-primary" onclick="scrollToDesigner()">Start Pro Trial ✦</button>
+      </div>
+      <div class="pricing-card">
+        <div class="plan-name">Agency</div>
+        <div class="plan-price">$79<span>/mo</span></div>
+        <ul class="plan-features">
+          <li>✓ Unlimited designs</li>
+          <li>✓ Team collaboration (5 seats)</li>
+          <li>✓ Virtual staging</li>
+          <li>✓ API access</li>
+          <li>✓ Priority rendering</li>
+          <li>✓ White-label exports</li>
+          <li>✓ Dedicated support</li>
+        </ul>
+        <button class="btn btn-outline" onclick="scrollToDesigner()">Contact Sales</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="nav-logo"><span class="logo-icon">✦</span><span class="logo-text">Design<em>AI</em></span></div>
+        <p>The fastest way to redesign any room using the power of artificial intelligence.</p>
+      </div>
+      <div class="footer-links">
+        <div class="fl-col"><h4>Product</h4><a>Features</a><a>Pricing</a><a>API</a><a>Changelog</a></div>
+        <div class="fl-col"><h4>Company</h4><a>About</a><a>Blog</a><a>Careers</a><a>Press</a></div>
+        <div class="fl-col"><h4>Legal</h4><a>Privacy</a><a>Terms</a><a>Cookies</a></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 DesignAI. All rights reserved.</p>
+      <div class="social-links">
+        <a href="#">𝕏</a><a href="#">in</a><a href="#">▶</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="interior.js"></script>
+</body>
+</html>

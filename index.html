@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Engaging Puzzle Game Website - Play Logic, Memory, and Number Puzzles to improve brain power.">
+    <title>Brain Master - Challenge Your Mind</title>
+    <link rel="icon" type="image/png" href="brain-core.png">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&family=Spectral:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+
+
+    <div id="splash-screen">
+        <div class="splash-content">
+            <div class="splash-logo">
+                <img src="brain-core.png" alt="Brain Master Logo" class="logo-img-lg">
+                <div class="logo-text">Brain Master</div>
+            </div>
+            <div class="splash-loader">
+                <div class="loader-bar"></div>
+            </div>
+            <p>Training your neurons...</p>
+        </div>
+    </div>
+    <video autoplay muted loop id="bg-video">
+        <source src="bg-only.mp4" type="video/mp4">
+    </video>
+
+    <div id="app">
+        <!-- Navigation / Header -->
+        <header class="glass-header">
+            <div class="logo">
+                <img src="brain-core.png" alt="Logo" class="logo-img">
+                <span class="logo-text">Brain Master</span>
+            </div>
+            <div class="user-stats">
+                <div class="stat"><span class="reward-badge reward-xp" style="width:20px; height:20px;"></span><span id="rank-display">Beginner</span></div>
+                <div class="stat xp-stat-container">
+                    <div class="stat-top">
+                        <span class="reward-badge reward-game" style="width:18px; height:18px; margin-right:4px;"></span>
+                        <span id="xp-display">0 XP</span>
+                    </div>
+                    <div class="header-xp-bar">
+                        <div id="header-xp-fill" class="header-xp-fill"></div>
+                    </div>
+                </div>
+                <div class="stat"><span class="reward-badge reward-coins" style="width:18px; height:18px; margin-right:4px;"></span><span id="coin-display">100</span></div>
+                <div class="stat"><span class="reward-badge reward-streak" style="width:18px; height:18px; margin-right:4px;"></span><span id="streak-display">1</span></div>
+            </div>
+            <button id="nav-profile" class="btn-icon">👤</button>
+        </header>
+
+        <main id="main-content">
+            <!-- Dynamic Content Injected Here -->
+        </main>
+
+        <canvas id="confetti-canvas"></canvas>
+        <div id="toast-container"></div>
+    </div>
+
+    <!-- Modals & Screens Templates hidden initially -->
+
+    <!-- Removed Portal Transition Container as requested -->
+
+    <script src="puzzleData.js"></script>
+    <script src="main.js"></script>
+    <script src="select.js"></script>
+    <script src="game.js"></script>
+    <script src="puzzles.js"></script>
+    <script src="leaderboard.js"></script>
+</body>
+
+</html>
